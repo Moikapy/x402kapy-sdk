@@ -287,34 +287,23 @@ export function kapyAccepts(opts: KapyRouteOptions): BazaarAcceptsEntry[] {
 
 // ─── Scheme Setup (requires @x402/evm peer dep) ────────────────────
 
-import type { ExactEvmScheme } from "@x402/evm";
-
-type EvmSchemeLike = InstanceType<typeof ExactEvmScheme>;
-
 /**
- * Create the scheme registrations needed for x402 on Base.
- *
- * Pass your ExactEvmScheme instance — this returns the network
- * registration so you can spread it into x402ResourceServer.register().
+ * Get the Base mainnet network identifier for x402 scheme registration.
+ * Use with x402ResourceServer.register(kapyNetwork(), new ExactEvmScheme()).
  *
  * @example
  * ```ts
- * import { kapySchemes } from "x402kapy";
+ * import { kapyNetwork } from "x402kapy";
  * import { x402ResourceServer, FacilitatorClient } from "@x402/core";
  * import { ExactEvmScheme } from "@x402/evm";
  *
  * const facilitator = new FacilitatorClient({ url: "https://facilitator.x402.org" });
  * const server = new x402ResourceServer(facilitator)
- *   .register(...kapySchemes(new ExactEvmScheme()));
+ *   .register(kapyNetwork(), new ExactEvmScheme());
  * ```
  */
-export function kapySchemes(evmScheme: EvmSchemeLike): {
-  network: string;
-  server: EvmSchemeLike;
-}[] {
-  return [
-    { network: BASE_MAINNET, server: evmScheme },
-  ];
+export function kapyNetwork(): string {
+  return BASE_MAINNET;
 }
 
 // ─── Categories ─────────────────────────────────────────────────────
