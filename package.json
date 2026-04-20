@@ -1,6 +1,6 @@
 {
   "name": "x402kapy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SDK for x402kapy — KAPY & USDC payment configs for the x402 protocol on Base",
   "keywords": [
     "x402",
@@ -43,8 +43,12 @@
     "@x402/evm": "^2.10.0"
   },
   "peerDependenciesMeta": {
-    "@x402/core": { "optional": true },
-    "@x402/evm": { "optional": true }
+    "@x402/core": {
+      "optional": true
+    },
+    "@x402/evm": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@x402/core": "^2.10.0",
