@@ -1,0 +1,57 @@
+{
+  "name": "x402kapy",
+  "version": "0.1.0",
+  "description": "SDK for x402kapy — KAPY & USDC payment configs for the x402 protocol on Base",
+  "keywords": [
+    "x402",
+    "kapy",
+    "usdc",
+    "base",
+    "payment",
+    "http-402",
+    "permit2",
+    "eip-3009",
+    "blockchain",
+    "crypto"
+  ],
+  "license": "MIT",
+  "author": "0xKobold",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0xkobold/x402kapy-sdk"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "test": "vitest run",
+    "prepublishOnly": "bun run build"
+  },
+  "peerDependencies": {
+    "@x402/core": "^2.10.0",
+    "@x402/evm": "^2.10.0"
+  },
+  "peerDependenciesMeta": {
+    "@x402/core": { "optional": true },
+    "@x402/evm": { "optional": true }
+  },
+  "devDependencies": {
+    "@x402/core": "^2.10.0",
+    "@x402/evm": "^2.10.0",
+    "@types/node": "^22.15.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.1"
+  }
+}
