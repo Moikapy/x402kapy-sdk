@@ -302,7 +302,7 @@ export function kapyAccepts(opts: KapyRouteOptions): BazaarAcceptsEntry[] {
  *   .register(kapyNetwork(), new ExactEvmScheme());
  * ```
  */
-export function kapyNetwork(): string {
+export function kapyNetwork(): typeof BASE_MAINNET {
   return BASE_MAINNET;
 }
 
