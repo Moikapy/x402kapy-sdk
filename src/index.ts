@@ -100,7 +100,7 @@ export interface KapyRouteOptions {
   /** Which tokens to accept. Defaults to "both". */
   tokens?: TokenChoice;
   /** Network. Defaults to BASE_MAINNET. */
-  network?: typeof BASE_MAINNET;
+  network?: typeof BASE_MAINNET | typeof BASE_SEPOLIA;
   /** Description of what the buyer gets. */
   description?: string;
   /** MIME type of the response. Defaults to "application/json". */
@@ -120,7 +120,7 @@ export interface KapyPaymentOption {
     asset: string;
     amount: string;
   };
-  network: typeof BASE_MAINNET;
+  network: typeof BASE_MAINNET | typeof BASE_SEPOLIA;
   maxTimeoutSeconds?: number;
   extra?: Record<string, unknown>;
 }
