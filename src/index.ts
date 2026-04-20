@@ -100,7 +100,7 @@ export interface KapyRouteOptions {
   /** Which tokens to accept. Defaults to "both". */
   tokens?: TokenChoice;
   /** Network. Defaults to BASE_MAINNET. */
-  network?: string;
+  network?: typeof BASE_MAINNET;
   /** Description of what the buyer gets. */
   description?: string;
   /** MIME type of the response. Defaults to "application/json". */
@@ -120,7 +120,7 @@ export interface KapyPaymentOption {
     asset: string;
     amount: string;
   };
-  network: string;
+  network: typeof BASE_MAINNET;
   maxTimeoutSeconds?: number;
   extra?: Record<string, unknown>;
 }
@@ -160,7 +160,7 @@ export function kapyRoute(opts: KapyRouteOptions): KapyRouteConfig {
     price,
     payTo = DEFAULT_PAY_TO,
     tokens = "both",
-    network = BASE_MAINNET,
+    network = BASE_MAINNET as typeof BASE_MAINNET,
     description,
     mimeType = "application/json",
     timeoutSeconds = 60,
@@ -240,7 +240,7 @@ export function kapyAccepts(opts: KapyRouteOptions): BazaarAcceptsEntry[] {
     price,
     payTo = DEFAULT_PAY_TO,
     tokens = "both",
-    network = BASE_MAINNET,
+    network = BASE_MAINNET as typeof BASE_MAINNET,
     description = "",
     mimeType = "application/json",
     timeoutSeconds = 60,
